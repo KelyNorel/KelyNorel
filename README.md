@@ -69,7 +69,7 @@ applying that expertise to new challenges.
 | Project | Description | Stack |
 |---|---|---|
 | [emr-cohort-phenotyping](https://github.com/KelyNorel/emr-cohort-phenotyping) | How much does a cohort depend on its definition? Type 2 diabetes in MIMIC-IV under three definitions (codes only 34, codes + evidence 27, evidence without a code 5), every disagreement read by hand; a feasibility funnel with CKD-EPI 2021 eGFR (40 → 10 patients); LLM normalization of drug strings and ICD-10 descriptions scored against RxNav ATC and AHRQ CCSR (80.9% vs 38.7% for TF-IDF on diagnosis groups, on par with keywords on drug names) | DuckDB SQL, pandas, RxNav API, Claude API, scikit-learn, pytest |
-| [fhir-retrieval-system](https://github.com/KelyNorel/fhir-retrieval-system) | Clinical question answering over MIMIC-IV EHR records in FHIR format (928K resources, 100 patients), benchmarked on FHIR-AgentBench's 2,931 questions: patient-filtered retrieval reaches recall 0.821, matching the agentic paper SOTA (0.810) with no LLM in the retrieval loop; BM25, vector, hybrid and router strategies compared | SQLite, FHIR, sentence-transformers |
+| [fhir-retrieval-system](https://github.com/KelyNorel/fhir-retrieval-system) | Clinical question answering over MIMIC-IV EHR records in FHIR format (928K resources, 100 patients), benchmarked on FHIR-AgentBench's 2,931 questions: patient-filtered retrieval reaches recall 0.821, matching the agentic paper SOTA (0.810) with no LLM in the retrieval loop; BM25, vector, hybrid and router strategies compared | SQLite, FHIR, BM25, ChromaDB, OpenAI embeddings, Streamlit |
 
 ### Healthcare AI
 
