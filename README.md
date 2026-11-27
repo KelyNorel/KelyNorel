@@ -69,6 +69,7 @@ applying that expertise to new challenges.
 | Project | Description | Stack |
 |---|---|---|
 | [emr-cohort-phenotyping](https://github.com/KelyNorel/emr-cohort-phenotyping) | How much does a cohort depend on its definition? Type 2 diabetes in MIMIC-IV under three definitions (codes only 34, codes + evidence 27, evidence without a code 5), every disagreement read by hand; a feasibility funnel with CKD-EPI 2021 eGFR (40 → 10 patients); LLM normalization of drug strings and ICD-10 descriptions scored against RxNav ATC and AHRQ CCSR (80.9% vs 38.7% for TF-IDF on diagnosis groups, on par with keywords on drug names) | DuckDB SQL, pandas, RxNav API, Claude API, scikit-learn, pytest |
+| [fhir-retrieval-system](https://github.com/KelyNorel/fhir-retrieval-system) | Clinical question answering over MIMIC-IV EHR records in FHIR format (928K resources, 100 patients), benchmarked on FHIR-AgentBench's 2,931 questions: patient-filtered retrieval reaches recall 0.821, matching the agentic paper SOTA (0.810) with no LLM in the retrieval loop; BM25, vector, hybrid and router strategies compared | SQLite, FHIR, sentence-transformers |
 
 ### Healthcare AI
 
@@ -77,7 +78,6 @@ applying that expertise to new challenges.
 | [llm-narrative-pain](https://github.com/KelyNorel/llm-narrative-pain) | Analysis code for *LLM-derived narrative metrics in chronic pain* (npj Digital Medicine, 2026). Whisper transcription + Llama-3-405B scoring of patient interviews on 9 clinical constructs (131 subjects: chronic low back pain, depression, healthy controls), validated against clinical questionnaires. All metrics remain FDR-significant after age and sex adjustment; test-retest reliability across 100 LLM runs; robustness to transcription error (WER) | Llama-3 (watsonx), Whisper, litellm, scikit-learn, pingouin, jiwer |
 | [clinical-summary-metrics](https://github.com/KelyNorel/clinical-summary-metrics) | When do summary metrics mislead? BLEU, ROUGE, BERTScore and LLM-as-a-Judge stress-tested on clinical notes (MTS-Dialog) with controlled edits and 400 human-scored model summaries. Given a harmful edit (flipped negation, wrong dose, swapped side, invented finding) and a harmless rewrite of the same note, ROUGE-L preferred the wrong note 82% of the time, BERTScore 67%, an LLM judge 3%; on real summaries no metric reliably flagged hallucinations (AUROC 0.66 at best) | sacrebleu, rouge-score, BERTScore, Claude API, pandas, pytest |
 | [ncci-policy-assistant](https://github.com/KelyNorel/ncci-policy-assistant) | RAG-powered Medicare NCCI policy assistant: 85% accuracy, zero hallucinations, CPT conflict detection | ChromaDB, Claude API, Streamlit |
-| [fhir-retrieval-system](https://github.com/KelyNorel/fhir-retrieval-system) | FHIR clinical data retrieval system matching paper SOTA: BM25, vector, hybrid retrieval strategies | SQLite, FHIR, sentence-transformers |
 
 ---
 
