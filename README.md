@@ -64,6 +64,12 @@ applying that expertise to new challenges.
 |---|---|---|
 | [provider-quality-sql](https://github.com/KelyNorel/provider-quality-sql) | SQL-first analysis of 5,400+ U.S. hospitals using real CMS data: weighted composite mortality scoring across 5 conditions (heart attack, stroke, pneumonia, heart failure, COPD), state and ownership type rankings, volume-quality relationship, and a provider recommendation engine returning top-5 hospitals by state and condition. VA hospitals outperform all ownership types nationally; Mississippi worst-performing state; NYU Langone #1 overall. Includes a published interactive Hex dashboard with live state/condition filtering.  | DuckDB, Python, pandas, matplotlib, Hex |
 
+### Real-World Data / EMR
+
+| Project | Description | Stack |
+|---|---|---|
+| [emr-cohort-phenotyping](https://github.com/KelyNorel/emr-cohort-phenotyping) | How much does a cohort depend on its definition? Type 2 diabetes in MIMIC-IV under three definitions (codes only 34, codes + evidence 27, evidence without a code 5), every disagreement read by hand; a feasibility funnel with CKD-EPI 2021 eGFR (40 → 10 patients); LLM normalization of drug strings and ICD-10 descriptions scored against RxNav ATC and AHRQ CCSR (80.9% vs 38.7% for TF-IDF on diagnosis groups, on par with keywords on drug names) | DuckDB SQL, pandas, RxNav API, Claude API, scikit-learn, pytest |
+
 ### Healthcare AI
 
 | Project | Description | Stack |
@@ -81,6 +87,7 @@ Large Language Models • Agentic AI • LLM-as-a-Judge • Reinforcement Learni
 Summarization Evaluation (BLEU, ROUGE, BERTScore) • Clinical NLP • Semantic Search • RAG
 NLP • Transformer Models • Deep Learning • Machine Learning • Explainable AI (SHAP, Captum) • Synthetic Data Generation
 Real-World Evidence • Clinical AI • Digital Biomarkers • Survival Analysis
+EMR Phenotyping • Cohort Definition • Feasibility Analysis • ICD-9/10, ATC, CCSR Vocabularies
 cfDNA / Liquid Biopsy • DNA Methylation • Reference-Atlas Deconvolution (NNLS) • Bootstrap / Uncertainty Quantification
 Python • PyTorch • HuggingFace • scikit-learn • Pandas • SQL • DuckDB • Interactive Dashboards (Hex)
 Experimental Design • Statistical Modeling • Benchmarking & Evaluation • Cross-Functional Collaboration
