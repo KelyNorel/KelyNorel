@@ -76,6 +76,7 @@ applying that expertise to new challenges.
 | Project | Description | Stack |
 |---|---|---|
 | [llm-narrative-pain](https://github.com/KelyNorel/llm-narrative-pain) | Analysis code for *LLM-derived narrative metrics in chronic pain* (npj Digital Medicine, 2026). Whisper transcription + Llama-3-405B scoring of patient interviews on 9 clinical constructs (131 subjects: chronic low back pain, depression, healthy controls), validated against clinical questionnaires. All metrics remain FDR-significant after age and sex adjustment; test-retest reliability across 100 LLM runs; robustness to transcription error (WER) | Llama-3 (watsonx), Whisper, litellm, scikit-learn, pingouin, jiwer |
+| [health-insights-agent](https://github.com/KelyNorel/health-insights-agent) | Who should explain a patient's labs: a small local model, an API model, or code? FHIR lab agent with memory, evaluated on 300 questions over 100 MIMIC-IV patients with programmatic checks and a validated LLM judge. Qwen2.5-0.5B called out-of-range values "within range" in 21% of answers; DPO and SFT (LoRA) changed style, not facts; code-written facts reached judge accuracy 4.75/5 with zero range errors, on par with Claude, while adding a small model's explanation lowered it. Served with FastAPI, Streamlit, Docker and CI | PyTorch, TRL (DPO, SFT), PEFT, FHIR, Claude API, FastAPI, Streamlit, Docker, pytest |
 | [clinical-summary-metrics](https://github.com/KelyNorel/clinical-summary-metrics) | When do summary metrics mislead? BLEU, ROUGE, BERTScore and LLM-as-a-Judge stress-tested on clinical notes (MTS-Dialog) with controlled edits and 400 human-scored model summaries. Given a harmful edit (flipped negation, wrong dose, swapped side, invented finding) and a harmless rewrite of the same note, ROUGE-L preferred the wrong note 82% of the time, BERTScore 67%, an LLM judge 3%; on real summaries no metric reliably flagged hallucinations (AUROC 0.66 at best) | sacrebleu, rouge-score, BERTScore, Claude API, pandas, pytest |
 | [ncci-policy-assistant](https://github.com/KelyNorel/ncci-policy-assistant) | RAG-powered Medicare NCCI policy assistant: 85% accuracy, zero hallucinations, CPT conflict detection | ChromaDB, Claude API, Streamlit |
 
@@ -85,6 +86,7 @@ applying that expertise to new challenges.
 ```
 Large Language Models • Agentic AI • LLM-as-a-Judge • Reinforcement Learning • Reward Modeling • GRPO
 Summarization Evaluation (BLEU, ROUGE, BERTScore) • Clinical NLP • Semantic Search • RAG
+Preference Optimization (DPO) • SFT / LoRA • LLM Evaluation Pipelines • FHIR • FastAPI • Docker • CI (GitHub Actions)
 NLP • Transformer Models • Deep Learning • Machine Learning • Explainable AI (SHAP, Captum) • Synthetic Data Generation
 Real-World Evidence • Clinical AI • Digital Biomarkers • Survival Analysis
 EMR Phenotyping • Cohort Definition • Feasibility Analysis • ICD-9/10, ATC, CCSR Vocabularies
